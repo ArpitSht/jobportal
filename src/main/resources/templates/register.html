@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Elevate Workforce Solutions</title>
+    <meta name="description" content="Create your free Elevate Workforce account as a job seeker or an employer. Start your journey today.">
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body class="auth-page">
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-logo">
+                <div class="logo-mark">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a th:href="@{/}" class="nav-link">Home</a></li>
+                <li><a th:href="@{/about}" class="nav-link">About Us</a></li>
+                <li><a th:href="@{/jobs}" class="nav-link">Find Jobs</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+            </div>
+
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div class="mobile-menu">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/about}" class="nav-link">About Us</a>
+        <a th:href="@{/jobs}" class="nav-link">Find Jobs</a>
+        <div class="nav-actions">
+            <button id="theme-toggle-mobile" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                <span id="theme-icon-mobile">🌙</span>
+            </button>
+            <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+            <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ AUTH LAYOUT ═══════════════════════════════════════════ -->
+<main class="auth-layout auth-layout-register">
+
+    <!-- Left Panel -->
+    <div class="auth-panel-left">
+        <div class="auth-panel-left-inner">
+            <div class="auth-brand">
+                <div class="logo-mark logo-mark-lg">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </div>
+            <h2 class="auth-panel-title">Start your journey<br>with confidence.</h2>
+            <p class="auth-panel-subtitle">Whether you're searching for your next career move or looking to build a great team — we make it simple, fair, and free to get started.</p>
+
+            <div class="auth-stats-grid">
+                <div class="auth-stat-card">
+                    <span class="auth-stat-number">48K+</span>
+                    <span class="auth-stat-label">Successful Placements</span>
+                </div>
+                <div class="auth-stat-card">
+                    <span class="auth-stat-number">1,800+</span>
+                    <span class="auth-stat-label">Partner Companies</span>
+                </div>
+                <div class="auth-stat-card">
+                    <span class="auth-stat-number">77</span>
+                    <span class="auth-stat-label">Districts Covered</span>
+                </div>
+                <div class="auth-stat-card">
+                    <span class="auth-stat-number">100%</span>
+                    <span class="auth-stat-label">Free for Seekers</span>
+                </div>
+            </div>
+
+            <ul class="auth-feature-list">
+                <li class="auth-feature-item">
+                    <span class="auth-feature-icon">✓</span>
+                    <div>
+                        <strong>Instant Account Setup</strong>
+                        <span>Be up and running in under 2 minutes</span>
+                    </div>
+                </li>
+                <li class="auth-feature-item">
+                    <span class="auth-feature-icon">✓</span>
+                    <div>
+                        <strong>Application Tracking</strong>
+                        <span>Monitor every application from one dashboard</span>
+                    </div>
+                </li>
+                <li class="auth-feature-item">
+                    <span class="auth-feature-icon">✓</span>
+                    <div>
+                        <strong>Smart Job Alerts</strong>
+                        <span>Get notified when matching jobs are posted</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Panel — Registration forms -->
+    <div class="auth-panel-right">
+        <div class="auth-form-wrapper auth-form-wrapper-wide">
+            <div class="auth-form-header">
+                <h1 class="auth-form-title">Create your free account</h1>
+                <p class="auth-form-subtitle">Choose your account type to get started</p>
+
+                <!-- Server-side error message -->
+                <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+                <!-- Server-side success message -->
+                <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+            </div>
+
+            <!-- Account type tabs -->
+            <div class="auth-tabs" role="tablist">
+                <button class="auth-tab active" data-tab="seeker" role="tab" aria-selected="true" aria-controls="tab-seeker">
+                    👤 Job Seeker
+                </button>
+                <button class="auth-tab" data-tab="company" role="tab" aria-selected="false" aria-controls="tab-company">
+                    🏢 Company / Employer
+                </button>
+            </div>
+
+            <!-- ── JOB SEEKER FORM ─────────────────────────────── -->
+            <div id="tab-seeker" class="auth-tab-content active" data-tab-content="seeker">
+                <form class="auth-form" id="seekerForm"
+                      th:action="@{/register/seeker}"
+                      method="post"
+                      novalidate>
+
+                    <!-- CSRF Token -->
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf}"/>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="seekerFirstName">First Name <span class="required-star">*</span></label>
+                            <input type="text" id="seekerFirstName" name="firstName" class="form-control" placeholder="Aarav" required>
+                            <span class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="seekerLastName">Last Name <span class="required-star">*</span></label>
+                            <input type="text" id="seekerLastName" name="lastName" class="form-control" placeholder="Sharma" required>
+                            <span class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="seekerEmail">Email Address <span class="required-star">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">✉</span>
+                            <input type="email" id="seekerEmail" name="email" class="form-control"
+                                   placeholder="aarav@example.com" required autocomplete="email">
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="seekerPhone">Phone Number <span class="required-star">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">📞</span>
+                            <input type="tel" id="seekerPhone" name="phone" class="form-control"
+                                   placeholder="+977-98XXXXXXXX" required>
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="seekerCategory">Job Category Interest</label>
+                        <div class="select-wrapper">
+                            <select id="seekerCategory" name="category" class="form-control">
+                                <option value="">— Select your field —</option>
+                                <option>Information Technology</option>
+                                <option>Finance &amp; Banking</option>
+                                <option>Healthcare &amp; Medicine</option>
+                                <option>Education &amp; Training</option>
+                                <option>Engineering &amp; Construction</option>
+                                <option>Hospitality &amp; Tourism</option>
+                                <option>Sales &amp; Marketing</option>
+                                <option>Administration &amp; HR</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="seekerPassword">Password <span class="required-star">*</span></label>
+                            <div class="input-group">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="seekerPassword" name="password" class="form-control"
+                                       placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password">
+                                <button type="button" class="input-toggle-btn" data-toggle-password="seekerPassword" aria-label="Toggle">
+                                    <span class="eye-icon eye-open">👁</span>
+                                    <span class="eye-icon eye-closed" style="display:none">🙈</span>
+                                </button>
+                            </div>
+                            <span class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="seekerConfirm">Confirm Password <span class="required-star">*</span></label>
+                            <div class="input-group">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="seekerConfirm" name="confirmPassword" class="form-control"
+                                       placeholder="Re-enter password" required data-match="seekerPassword" autocomplete="new-password">
+                                <button type="button" class="input-toggle-btn" data-toggle-password="seekerConfirm" aria-label="Toggle">
+                                    <span class="eye-icon eye-open">👁</span>
+                                    <span class="eye-icon eye-closed" style="display:none">🙈</span>
+                                </button>
+                            </div>
+                            <span class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <!-- Password strength indicator -->
+                    <div class="password-strength" id="seekerStrength">
+                        <div class="strength-bar">
+                            <span class="strength-fill" id="seekerStrengthFill"></span>
+                        </div>
+                        <span class="strength-label" id="seekerStrengthLabel">Password strength</span>
+                    </div>
+
+                    <label class="form-check" style="margin:12px 0 20px;">
+                        <input type="checkbox" name="terms" id="seekerTerms" required>
+                        <span class="form-check-box"></span>
+                        <span class="form-check-label">
+              I agree to the
+              <a th:href="@{/terms}" class="link-underline">Terms of Service</a> and
+              <a th:href="@{/privacy}" class="link-underline">Privacy Policy</a>
+              <span class="required-star">*</span>
+            </span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-full">
+                        Create Job Seeker Account →
+                    </button>
+                </form>
+            </div>
+
+            <!-- ── COMPANY FORM ─────────────────────────────────── -->
+            <div id="tab-company" class="auth-tab-content" data-tab-content="company" style="display:none">
+                <form class="auth-form" id="companyForm"
+                      th:action="@{/register/company}"
+                      method="post"
+                      novalidate>
+
+                    <!-- CSRF Token -->
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf}"/>
+
+                    <div class="form-group">
+                        <label class="form-label" for="companyName">Company / Organisation Name <span class="required-star">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">🏢</span>
+                            <input type="text" id="companyName" name="companyName" class="form-control"
+                                   placeholder="e.g. Yomari Technologies Pvt. Ltd." required>
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="companyIndustry">Industry / Sector</label>
+                        <div class="select-wrapper">
+                            <select id="companyIndustry" name="industry" class="form-control">
+                                <option value="">— Select sector —</option>
+                                <option>Technology &amp; IT</option>
+                                <option>Banking &amp; Finance</option>
+                                <option>Healthcare</option>
+                                <option>Education</option>
+                                <option>Construction &amp; Engineering</option>
+                                <option>Hospitality &amp; Tourism</option>
+                                <option>Manufacturing</option>
+                                <option>NGO / INGO</option>
+                                <option>Government / Public Sector</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="companyContactName">Contact Person Name <span class="required-star">*</span></label>
+                            <input type="text" id="companyContactName" name="contactName" class="form-control"
+                                   placeholder="HR Manager / CEO" required>
+                            <span class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companyPhone">Phone Number <span class="required-star">*</span></label>
+                            <div class="input-group">
+                                <span class="input-icon">📞</span>
+                                <input type="tel" id="companyPhone" name="phone" class="form-control"
+                                       placeholder="+977-01-XXXXXXX" required>
+                            </div>
+                            <span class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="companyEmail">Official Email Address <span class="required-star">*</span></label>
+                        <div class="input-group">
+                            <span class="input-icon">✉</span>
+                            <input type="email" id="companyEmail" name="email" class="form-control"
+                                   placeholder="hr@yourcompany.com.np" required autocomplete="email">
+                        </div>
+                        <span class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="companyLocation">Head Office Location</label>
+                        <div class="select-wrapper">
+                            <select id="companyLocation" name="location" class="form-control">
+                                <option value="">— Select district —</option>
+                                <option>Kathmandu</option>
+                                <option>Lalitpur</option>
+                                <option>Bhaktapur</option>
+                                <option>Pokhara</option>
+                                <option>Chitwan</option>
+                                <option>Butwal</option>
+                                <option>Dharan</option>
+                                <option>Birgunj</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="companyPassword">Password <span class="required-star">*</span></label>
+                            <div class="input-group">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="companyPassword" name="password" class="form-control"
+                                       placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password">
+                                <button type="button" class="input-toggle-btn" data-toggle-password="companyPassword" aria-label="Toggle">
+                                    <span class="eye-icon eye-open">👁</span>
+                                    <span class="eye-icon eye-closed" style="display:none">🙈</span>
+                                </button>
+                            </div>
+                            <span class="form-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companyConfirm">Confirm Password <span class="required-star">*</span></label>
+                            <div class="input-group">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="companyConfirm" name="confirmPassword" class="form-control"
+                                       placeholder="Re-enter password" required data-match="companyPassword" autocomplete="new-password">
+                                <button type="button" class="input-toggle-btn" data-toggle-password="companyConfirm" aria-label="Toggle">
+                                    <span class="eye-icon eye-open">👁</span>
+                                    <span class="eye-icon eye-closed" style="display:none">🙈</span>
+                                </button>
+                            </div>
+                            <span class="form-error"></span>
+                        </div>
+                    </div>
+
+                    <label class="form-check" style="margin:12px 0 20px;">
+                        <input type="checkbox" name="terms" required>
+                        <span class="form-check-box"></span>
+                        <span class="form-check-label">
+              I confirm this is an official company account and agree to the
+              <a th:href="@{/terms/employer}" class="link-underline">Employer Terms</a>
+              <span class="required-star">*</span>
+            </span>
+                    </label>
+
+                    <button type="submit" class="btn btn-accent btn-lg btn-full">
+                        Create Company Account →
+                    </button>
+
+                    <div class="info-box info-box-soft" style="margin-top:16px;">
+                        <span>ℹ️</span>
+                        <span>Company accounts are reviewed within 24–48 hours before full activation. You will be notified by email.</span>
+                    </div>
+                </form>
+            </div>
+
+            <p class="auth-switch-text" style="margin-top:24px;">
+                Already have an account?
+                <a th:href="@{/login}" class="auth-switch-link">Log in here →</a>
+            </p>
+        </div>
+    </div>
+
+</main>
+
+<!-- ══ TOAST ══════════════════════════════════════════════════ -->
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script th:src="@{/js/mais.js}"></script>
+<script>
+    // Tab switching
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            document.querySelectorAll('.auth-tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.auth-tab-content').forEach(c => c.style.display = 'none');
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            const panel = document.getElementById('tab-' + target);
+            if (panel) panel.style.display = 'block';
+        });
+    });
+
+    // Password strength meter
+    const seekerPwd = document.getElementById('seekerPassword');
+    if (seekerPwd) {
+        seekerPwd.addEventListener('input', () => {
+            const val = seekerPwd.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const fill  = document.getElementById('seekerStrengthFill');
+            const label = document.getElementById('seekerStrengthLabel');
+            const colors = ['#e74c3c','#e67e22','#f1c40f','#27ae60'];
+            const labels = ['Weak','Fair','Good','Strong'];
+            fill.style.width      = (score * 25) + '%';
+            fill.style.background = colors[score - 1] || '#dde3ed';
+            label.textContent     = val.length ? (labels[score - 1] || 'Very Weak') : 'Password strength';
+        });
+    }
+
+    // Client-side validation — form submits to Spring controller on success
+    ['seekerForm','companyForm'].forEach(formId => {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+            let valid = true;
+
+            // Required field check
+            form.querySelectorAll('[required]').forEach(field => {
+                const err = field.closest('.form-group')?.querySelector('.form-error');
+                if (!field.value.trim() && field.type !== 'checkbox') {
+                    if (err) err.textContent = 'This field is required.';
+                    valid = false;
+                } else if (field.type === 'checkbox' && !field.checked) {
+                    if (err) err.textContent = 'You must agree to continue.';
+                    valid = false;
+                } else {
+                    if (err) err.textContent = '';
+                }
+            });
+
+            // Password match check
+            form.querySelectorAll('[data-match]').forEach(input => {
+                const refId  = input.dataset.match;
+                const refVal = document.getElementById(refId)?.value;
+                const err    = input.closest('.form-group')?.querySelector('.form-error');
+                if (input.value && refVal && input.value !== refVal) {
+                    if (err) err.textContent = 'Passwords do not match.';
+                    valid = false;
+                }
+            });
+
+            // Stop submission if invalid; otherwise let form POST to Spring
+            if (!valid) e.preventDefault();
+        });
+    });
+</script>
+</body>
+</html>

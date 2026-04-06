@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs — Elevate Workforce Solutions</title>
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-logo">
+                <div class="logo-mark">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a th:href="@{/}" class="nav-link">Home</a></li>
+                <li><a th:href="@{/about}" class="nav-link">About Us</a></li>
+                <li><a th:href="@{/jobs}" class="nav-link active">Find Jobs</a></li>
+                <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+            </div>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <div class="mobile-menu">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/about}" class="nav-link">About Us</a>
+        <a th:href="@{/jobs}" class="nav-link">Find Jobs</a>
+        <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+        <div class="nav-actions">
+            <button id="theme-toggle-mobile" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                <span id="theme-icon-mobile">🌙</span>
+            </button>
+            <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+            <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ PAGE BANNER ══════════════════════════════════════════ -->
+<div class="page-banner">
+    <div class="container">
+        <h1 class="page-banner-title">Find Your Next Opportunity</h1>
+        <div class="breadcrumb">
+            <a th:href="@{/}">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Job Listings</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══ SEARCH BAR ════════════════════════════════════════════ -->
+<div style="background:var(--white); padding:20px 0; border-bottom:1px solid var(--border);">
+    <div class="container">
+        <form th:action="@{/jobs}" method="get"
+              style="display:grid; grid-template-columns:1fr 200px 200px auto; gap:12px; align-items:end;">
+
+            <div class="search-bar" style="margin-bottom:0;">
+                <input type="text" id="job-search" name="keyword"
+                       th:value="${param.keyword}"
+                       placeholder="Search by job title, skills, or company…">
+                <button type="submit">🔍</button>
+            </div>
+
+            <div class="select-wrapper">
+                <select class="form-control" name="category">
+                    <option value="all" th:selected="${param.category == 'all' or param.category == null}">All Categories</option>
+                    <option value="it"          th:selected="${param.category == 'it'}">IT &amp; Technology</option>
+                    <option value="finance"     th:selected="${param.category == 'finance'}">Banking &amp; Finance</option>
+                    <option value="healthcare"  th:selected="${param.category == 'healthcare'}">Healthcare</option>
+                    <option value="education"   th:selected="${param.category == 'education'}">Education</option>
+                    <option value="engineering" th:selected="${param.category == 'engineering'}">Engineering</option>
+                    <option value="marketing"   th:selected="${param.category == 'marketing'}">Marketing</option>
+                    <option value="hospitality" th:selected="${param.category == 'hospitality'}">Hospitality</option>
+                </select>
+            </div>
+
+            <div class="select-wrapper">
+                <select class="form-control" name="location">
+                    <option value="all"         th:selected="${param.location == 'all' or param.location == null}">All Locations</option>
+                    <option value="kathmandu"   th:selected="${param.location == 'kathmandu'}">Kathmandu</option>
+                    <option value="lalitpur"    th:selected="${param.location == 'lalitpur'}">Lalitpur</option>
+                    <option value="bhaktapur"   th:selected="${param.location == 'bhaktapur'}">Bhaktapur</option>
+                    <option value="pokhara"     th:selected="${param.location == 'pokhara'}">Pokhara</option>
+                    <option value="chitwan"     th:selected="${param.location == 'chitwan'}">Chitwan</option>
+                    <option value="biratnagar"  th:selected="${param.location == 'biratnagar'}">Biratnagar</option>
+                </select>
+            </div>
+
+            <a th:href="@{/jobs}" class="btn btn-outline">Clear Filters</a>
+        </form>
+    </div>
+</div>
+
+<!-- ══ MAIN CONTENT ══════════════════════════════════════════ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="jobs-layout">
+
+            <!-- ── Sidebar Filters ─────────────────────────────── -->
+            <aside class="filter-sidebar">
+                <h3>⚙️ Filter Jobs</h3>
+
+                <form th:action="@{/jobs}" method="get">
+
+                    <div class="filter-group">
+                        <label>Job Type</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" name="type">
+                                <option value="all"        th:selected="${param.type == 'all' or param.type == null}">All Types</option>
+                                <option value="full-time"  th:selected="${param.type == 'full-time'}">Full-Time</option>
+                                <option value="part-time"  th:selected="${param.type == 'part-time'}">Part-Time</option>
+                                <option value="contract"   th:selected="${param.type == 'contract'}">Contract</option>
+                                <option value="remote"     th:selected="${param.type == 'remote'}">Remote</option>
+                                <option value="internship" th:selected="${param.type == 'internship'}">Internship</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Experience Level</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" name="experience">
+                                <option value="">Any Level</option>
+                                <option value="entry"  th:selected="${param.experience == 'entry'}">Entry Level (0–2 yrs)</option>
+                                <option value="mid"    th:selected="${param.experience == 'mid'}">Mid Level (2–5 yrs)</option>
+                                <option value="senior" th:selected="${param.experience == 'senior'}">Senior Level (5+ yrs)</option>
+                                <option value="exec"   th:selected="${param.experience == 'exec'}">Executive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Salary Range (NPR/month)</label>
+                        <div style="display:flex;gap:8px;">
+                            <input type="number" class="form-control" name="salaryMin"
+                                   th:value="${param.salaryMin}" placeholder="Min" style="flex:1;">
+                            <input type="number" class="form-control" name="salaryMax"
+                                   th:value="${param.salaryMax}" placeholder="Max" style="flex:1;">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Job Category</label>
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="it"
+                                       th:checked="${#lists.contains(param.cats, 'it')}">
+                                <span class="form-check-label">IT &amp; Technology</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="finance"
+                                       th:checked="${#lists.contains(param.cats, 'finance')}">
+                                <span class="form-check-label">Banking &amp; Finance</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="healthcare"
+                                       th:checked="${#lists.contains(param.cats, 'healthcare')}">
+                                <span class="form-check-label">Healthcare</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="education"
+                                       th:checked="${#lists.contains(param.cats, 'education')}">
+                                <span class="form-check-label">Education</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="engineering"
+                                       th:checked="${#lists.contains(param.cats, 'engineering')}">
+                                <span class="form-check-label">Engineering</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="cats" value="marketing"
+                                       th:checked="${#lists.contains(param.cats, 'marketing')}">
+                                <span class="form-check-label">Marketing</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Posted Within</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" name="postedWithin">
+                                <option value="">Any Time</option>
+                                <option value="1"  th:selected="${param.postedWithin == '1'}">Last 24 Hours</option>
+                                <option value="3"  th:selected="${param.postedWithin == '3'}">Last 3 Days</option>
+                                <option value="7"  th:selected="${param.postedWithin == '7'}">Last 7 Days</option>
+                                <option value="30" th:selected="${param.postedWithin == '30'}">Last 30 Days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" style="justify-content:center;">Apply Filters</button>
+                    <a th:href="@{/jobs}" class="btn btn-ghost w-full mt-8" style="justify-content:center;">Reset All</a>
+                </form>
+            </aside>
+
+            <!-- ── Job Listings ─────────────────────────────────── -->
+            <div class="jobs-main">
+                <div class="jobs-header">
+                    <p class="jobs-count" id="results-count">
+                        Showing <strong th:text="${jobs.numberOfElements}">12</strong> of
+                        <strong th:text="${jobs.totalElements}">12</strong> jobs
+                    </p>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span style="font-size:0.82rem;color:var(--text-muted);">Sort by:</span>
+                        <div class="select-wrapper">
+                            <form th:action="@{/jobs}" method="get" id="sortForm">
+                                <!-- Preserve existing filters when sorting -->
+                                <input type="hidden" name="keyword"      th:value="${param.keyword}">
+                                <input type="hidden" name="category"     th:value="${param.category}">
+                                <input type="hidden" name="location"     th:value="${param.location}">
+                                <input type="hidden" name="type"         th:value="${param.type}">
+                                <input type="hidden" name="experience"   th:value="${param.experience}">
+                                <input type="hidden" name="postedWithin" th:value="${param.postedWithin}">
+                                <select class="form-control" name="sort"
+                                        style="width:auto;padding-right:36px;"
+                                        onchange="document.getElementById('sortForm').submit()">
+                                    <option value="relevant"       th:selected="${param.sort == 'relevant' or param.sort == null}">Most Relevant</option>
+                                    <option value="newest"         th:selected="${param.sort == 'newest'}">Newest First</option>
+                                    <option value="salary-desc"    th:selected="${param.sort == 'salary-desc'}">Salary: High to Low</option>
+                                    <option value="salary-asc"     th:selected="${param.sort == 'salary-asc'}">Salary: Low to High</option>
+                                    <option value="deadline-asc"   th:selected="${param.sort == 'deadline-asc'}">Deadline: Soonest</option>
+                                </select>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Cards — rendered from Spring model -->
+                <div class="jobs-grid">
+                    <div th:each="job : ${jobs}"
+                         th:class="'job-card' + (${job.featured} ? ' featured' : '')"
+                         data-job-card
+                         th:data-category="${job.categorySlug}"
+                         th:data-location="${job.locationSlug}"
+                         th:data-type="${job.typeSlug}">
+
+                        <div class="job-card-header">
+                            <div class="company-logo" th:text="${job.companyInitials}">NB</div>
+                            <div class="job-meta-top">
+                                <h3>
+                                    <a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}">Senior Software Engineer</a>
+                                </h3>
+                                <div class="company-name" th:text="${job.companyName}">Nepal Bank Limited</div>
+                            </div>
+                        </div>
+
+                        <div class="job-tags">
+                            <span class="badge job-type-tag" th:text="${job.type}">Full-Time</span>
+                            <span class="badge badge-primary" th:text="${job.category}">IT &amp; Technology</span>
+                        </div>
+
+                        <div class="job-meta-row">
+                            <span class="job-meta-item">📍 <span th:text="${job.location}">Kathmandu</span></span>
+                            <span class="job-meta-item">💼 <span th:text="${job.experience}">5+ Years Exp.</span></span>
+                            <span class="job-meta-item">📅 Deadline: <span th:text="${#temporals.format(job.deadline, 'MMM dd, yyyy')}">Jan 15, 2025</span></span>
+                        </div>
+
+                        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;" th:text="${job.summary}">
+                            Job description goes here.
+                        </p>
+
+                        <div class="job-card-footer">
+                            <div>
+                                <div class="salary">
+                                    <span th:text="${job.salaryRange}">NPR 80,000 – 1,20,000</span>
+                                    <span>/month</span>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:8px;">
+                                <a th:href="@{/jobs/{id}(id=${job.id})}" class="btn btn-outline btn-sm">View Details</a>
+                                <a th:href="@{/jobs/{id}/apply(id=${job.id})}" class="btn btn-primary btn-sm">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /.jobs-grid -->
+
+                <!-- ── Pagination ─────────────────────────────────── -->
+                <div class="pagination">
+                    <a th:href="@{/jobs(page=${jobs.number - 1}, keyword=${param.keyword}, category=${param.category}, location=${param.location}, type=${param.type}, sort=${param.sort})}"
+                       class="page-btn"
+                       th:classappend="${jobs.first} ? ' disabled'"
+                       th:attr="aria-disabled=${jobs.first}">‹ Prev</a>
+
+                    <a th:each="i : ${#numbers.sequence(0, jobs.totalPages - 1)}"
+                       th:href="@{/jobs(page=${i}, keyword=${param.keyword}, category=${param.category}, location=${param.location}, type=${param.type}, sort=${param.sort})}"
+                       th:class="'page-btn' + (${i == jobs.number} ? ' active' : '')"
+                       th:text="${i + 1}">1</a>
+
+                    <a th:href="@{/jobs(page=${jobs.number + 1}, keyword=${param.keyword}, category=${param.category}, location=${param.location}, type=${param.type}, sort=${param.sort})}"
+                       class="page-btn"
+                       th:classappend="${jobs.last} ? ' disabled'"
+                       th:attr="aria-disabled=${jobs.last}">Next ›</a>
+                </div>
+
+            </div><!-- /.jobs-main -->
+        </div><!-- /.jobs-layout -->
+    </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-mark">E</div>
+                    <div class="logo-text">
+                        <span class="logo-name">Elevate Workforce</span>
+                        <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Nepal's most trusted employment agency.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">𝕏</a>
+                    <a href="#" class="social-link">ig</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Job Seekers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/jobs}">Browse Jobs</a>
+                    <a th:href="@{/register}">Create Account</a>
+                    <a th:href="@{/login}">Login</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Employers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/register(role='company')}">Post a Job</a>
+                    <a th:href="@{/dashboard}">Dashboard</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="footer-contact">
+                    <div class="contact-item"><span class="icon">📍</span> Kamaladi, Kathmandu-31, Nepal</div>
+                    <div class="contact-item"><span class="icon">📧</span> info@elevateworkforce.com.np</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Elevate Workforce Solutions Pvt. Ltd.</span>
+            <div style="display:flex;gap:16px;">
+                <a th:href="@{/privacy}">Privacy</a>
+                <a th:href="@{/terms}">Terms</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script th:src="@{/js/mais.js}"></script>
+</body>
+</html>

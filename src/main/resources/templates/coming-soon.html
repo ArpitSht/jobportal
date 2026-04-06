@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${pageTitle} + ' — Elevate Workforce'">Page</title>
+  <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body class="auth-page">
+<main class="container" style="padding: 4rem 1rem; text-align: center;">
+  <h1 th:text="${pageTitle}">Page</h1>
+  <p style="color: var(--text-muted, #666); margin: 1rem 0 2rem;">This page is coming soon.</p>
+  <a th:href="@{/}" class="btn btn-primary">Back to home</a>
+</main>
+</body>
+</html>

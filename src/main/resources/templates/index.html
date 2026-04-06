@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate Workforce Solutions — Nepal's Premier Employment Agency</title>
+  <meta name="description" content="Elevate Workforce Solutions connects job seekers with top employers across Nepal. Find your dream job or hire the best talent today.">
+  <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a th:href="@{/}" class="nav-logo">
+        <div class="logo-mark">E</div>
+        <div class="logo-text">
+          <span class="logo-name">Elevate Workforce</span>
+          <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a th:href="@{/}" class="nav-link">Home</a></li>
+        <li><a th:href="@{/about}" class="nav-link">About Us</a></li>
+        <li><a th:href="@{/jobs}" class="nav-link">Find Jobs</a></li>
+        <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <th:block th:if="${currentUser == null}">
+          <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+          <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+        </th:block>
+        <th:block th:if="${currentUser != null}">
+          <span class="btn btn-ghost btn-sm" style="cursor:default;pointer-events:none;" th:text="${currentUser.displayName}">User</span>
+          <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-outline btn-sm">Log out</button>
+          </form>
+        </th:block>
+      </div>
+
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a th:href="@{/}" class="nav-link">Home</a>
+    <a th:href="@{/about}" class="nav-link">About Us</a>
+    <a th:href="@{/jobs}" class="nav-link">Find Jobs</a>
+    <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+    <div class="nav-actions">
+      <th:block th:if="${currentUser == null}">
+        <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+        <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+      </th:block>
+      <th:block th:if="${currentUser != null}">
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+          <button type="submit" class="btn btn-outline btn-sm">Log out</button>
+        </form>
+      </th:block>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid-pattern"></div>
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-up">
+          <span class="hero-badge-dot"></span>
+          Nepal's Most Trusted Employment Agency
+        </div>
+        <h1 class="hero-title animate-fade-up animate-delay-1">
+          Find the Career That <em>Elevates</em> Your Future
+        </h1>
+        <p class="hero-description animate-fade-up animate-delay-2">
+          We connect ambitious professionals with leading employers across Nepal and beyond. Equal opportunity, transparent hiring, and dignified employment for every Nepali.
+        </p>
+        <div class="hero-actions animate-fade-up animate-delay-3">
+          <a th:href="@{/jobs}" class="btn btn-primary btn-lg">🔍 Find Jobs</a>
+          <a th:href="@{/register(role='company')}" class="btn btn-outline-white btn-lg">📋 Post a Job</a>
+        </div>
+        <div class="hero-stats animate-fade-up animate-delay-4">
+          <div class="hero-stat">
+            <span class="hero-stat-value">5,200+</span>
+            <span class="hero-stat-label">Active Jobs</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">1,800+</span>
+            <span class="hero-stat-label">Companies</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">48,000+</span>
+            <span class="hero-stat-label">Placements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search Card -->
+      <div class="hero-search-card animate-fade-up animate-delay-2">
+        <h3>🔎 Quick Job Search</h3>
+        <div class="form-group">
+          <label class="form-label">Job Title or Keywords</label>
+          <input type="text" class="form-control" placeholder="e.g. Software Engineer">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <div class="select-wrapper">
+            <select class="form-control">
+              <option value="">All Locations</option>
+              <option>Kathmandu</option>
+              <option>Pokhara</option>
+              <option>Lalitpur</option>
+              <option>Bhaktapur</option>
+              <option>Chitwan</option>
+              <option>Biratnagar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="select-wrapper">
+            <select class="form-control">
+              <option value="">All Categories</option>
+              <option>IT &amp; Technology</option>
+              <option>Banking &amp; Finance</option>
+              <option>Healthcare</option>
+              <option>Education</option>
+              <option>Engineering</option>
+              <option>Marketing</option>
+              <option>Hospitality</option>
+            </select>
+          </div>
+        </div>
+        <a th:href="@{/jobs}" class="btn btn-primary btn-lg">Search Jobs</a>
+        <div class="quick-links">
+          <span>Popular:</span>
+          <a th:href="@{/jobs}">Remote</a>
+          <a th:href="@{/jobs}">Full-Time</a>
+          <a th:href="@{/jobs}">IT Jobs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INTRODUCTION ══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:60px; align-items:center;">
+      <div>
+        <div class="section-label">About Elevate</div>
+        <h2 class="section-title">Bridging Nepal's Talent Gap Since 2015</h2>
+        <p style="color:var(--text-muted); line-height:1.8; margin-bottom:20px;">
+          Elevate Workforce Solutions was founded with a single mission: to make quality employment accessible to every Nepali professional, regardless of background, gender, caste, or geography. We partner with organisations committed to ethical hiring.
+        </p>
+        <p style="color:var(--text-muted); line-height:1.8; margin-bottom:28px;">
+          From the hills of Jumla to the capital Kathmandu, our platform empowers job seekers with the tools, resources, and opportunities they need to build meaningful careers. We hold employers to the highest standards of transparency and fairness.
+        </p>
+        <div class="flex-gap flex-wrap">
+          <a th:href="@{/about}" class="btn btn-secondary">Learn Our Story</a>
+          <a th:href="@{/jobs}" class="btn btn-outline">Browse Jobs</a>
+        </div>
+      </div>
+      <div>
+        <div class="grid-2" style="gap:16px;">
+          <div class="card" style="padding:24px; border-left:4px solid var(--accent);">
+            <div style="font-size:1.8rem;margin-bottom:8px;">🏔️</div>
+            <h4 style="margin-bottom:6px;">Nationwide Reach</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Covering all 7 provinces and 77 districts of Nepal</p>
+          </div>
+          <div class="card" style="padding:24px; border-left:4px solid var(--gold);">
+            <div style="font-size:1.8rem;margin-bottom:8px;">⚖️</div>
+            <h4 style="margin-bottom:6px;">Equal Opportunity</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Zero tolerance for discriminatory job postings</p>
+          </div>
+          <div class="card" style="padding:24px; border-left:4px solid var(--success);">
+            <div style="font-size:1.8rem;margin-bottom:8px;">🔒</div>
+            <h4 style="margin-bottom:6px;">Verified Employers</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Every company vetted for legitimacy and safety</p>
+          </div>
+          <div class="card" style="padding:24px; border-left:4px solid var(--info);">
+            <div style="font-size:1.8rem;margin-bottom:8px;">📱</div>
+            <h4 style="margin-bottom:6px;">Easy Access</h4>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Apply from mobile, tablet or desktop — anytime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUES ════════════════════════════════════════════════ -->
+<section class="section values-section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Our Commitments</div>
+      <h2 class="section-title">Built on Trust &amp; Fairness</h2>
+      <p class="section-subtitle">Everything we do is guided by the principles of equal opportunity, transparency, and empowerment.</p>
+    </div>
+    <div class="grid-4">
+      <div class="value-card" data-animate>
+        <div class="value-icon">⚖️</div>
+        <h3>Equal Opportunity</h3>
+        <p>We prohibit discrimination based on caste, gender, religion, ethnicity, or disability. Every Nepali deserves a fair chance.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🔍</div>
+        <h3>Full Transparency</h3>
+        <p>Salary ranges, company details, and hiring timelines are always disclosed. No hidden clauses or surprise fees.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🤝</div>
+        <h3>Dignified Work</h3>
+        <p>We only list employers who uphold labour standards, provide legal contracts, and respect workers' rights.</p>
+      </div>
+      <div class="value-card" data-animate>
+        <div class="value-icon">🌐</div>
+        <h3>Accessible Platform</h3>
+        <p>Designed for low-bandwidth environments. Our platform works on basic smartphones across Nepal's rural regions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED JOBS ══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      <div>
+        <div class="section-label">Hot Opportunities</div>
+        <h2 class="section-title mb-0">Featured Job Listings</h2>
+      </div>
+      <a th:href="@{/jobs}" class="btn btn-outline">View All Jobs →</a>
+    </div>
+
+    <div class="grid-3" style="gap:20px;">
+
+      <!-- Job Card 1 -->
+      <div class="job-card featured" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">NB</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">Senior Software Engineer</a></h3>
+            <div class="company-name">Nepal Bank Limited</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Full-Time</span>
+          <span class="badge badge-primary">IT &amp; Technology</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Kathmandu</span>
+          <span class="job-meta-item">📅 Deadline: Jan 15, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Develop and maintain core banking software systems. 5+ years experience with Java or Python required.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 80,000 – 1,20,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Job Card 2 -->
+      <div class="job-card" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">SC</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">Digital Marketing Manager</a></h3>
+            <div class="company-name">Siddhartha Capital Ltd.</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Full-Time</span>
+          <span class="badge badge-primary">Marketing</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Lalitpur</span>
+          <span class="job-meta-item">📅 Deadline: Jan 20, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Lead digital campaigns, SEO/SEM strategy, and social media growth for a leading capital firm.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 55,000 – 75,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Job Card 3 -->
+      <div class="job-card featured" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">YT</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">UX/UI Designer</a></h3>
+            <div class="company-name">Yomari Technologies</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Remote</span>
+          <span class="badge badge-primary">Design</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Remote / Kathmandu</span>
+          <span class="job-meta-item">📅 Deadline: Feb 1, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Design intuitive digital experiences for fintech products. Proficiency in Figma and design systems required.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 60,000 – 90,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Job Card 4 -->
+      <div class="job-card" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">GH</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">Hospital Administrator</a></h3>
+            <div class="company-name">Grande International Hospital</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Full-Time</span>
+          <span class="badge badge-primary">Healthcare</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Kathmandu</span>
+          <span class="job-meta-item">📅 Deadline: Jan 25, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Oversee hospital operations, HR, and patient services. MBA in Healthcare Management preferred.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 90,000 – 1,30,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Job Card 5 -->
+      <div class="job-card" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">TU</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">Lecturer – Computer Science</a></h3>
+            <div class="company-name">Tribhuvan University</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Contract</span>
+          <span class="badge badge-primary">Education</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Kirtipur</span>
+          <span class="job-meta-item">📅 Deadline: Feb 10, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Teach undergraduate-level Computer Science. M.Sc. or Ph.D. in Computer Science or related field required.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 45,000 – 65,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Job Card 6 -->
+      <div class="job-card" data-animate>
+        <div class="job-card-header">
+          <div class="company-logo">HM</div>
+          <div class="job-meta-top">
+            <h3><a th:href="@{/job-details}">Civil Engineer</a></h3>
+            <div class="company-name">Himalayan Builders Pvt. Ltd.</div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <span class="badge job-type-tag">Full-Time</span>
+          <span class="badge badge-primary">Engineering</span>
+        </div>
+        <div class="job-meta-row">
+          <span class="job-meta-item">📍 Pokhara</span>
+          <span class="job-meta-item">📅 Deadline: Jan 30, 2025</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.6;">Supervise construction projects across Gandaki Province. AutoCAD proficiency and 3+ years experience required.</p>
+        <div class="job-card-footer">
+          <div>
+            <div class="salary">NPR 50,000 – 80,000<span> /month</span></div>
+          </div>
+          <a th:href="@{/job-details}" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a th:href="@{/jobs}" class="btn btn-secondary btn-lg">View All 5,200+ Jobs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══════════════════════════════════════════════════ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">
+          <span class="counter-value" data-counter data-target="5200" data-suffix="+">5200+</span>
+        </span>
+        <div class="stat-label">Active Job Listings</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">
+          <span class="counter-value" data-counter data-target="1800" data-suffix="+">1800+</span>
+        </span>
+        <div class="stat-label">Verified Employers</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">
+          <span class="counter-value" data-counter data-target="48000" data-suffix="+">48000+</span>
+        </span>
+        <div class="stat-label">Successful Placements</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">
+          <span class="counter-value" data-counter data-target="77" data-suffix="">77</span>
+        </span>
+        <div class="stat-label">Districts Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORIES ════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Browse by Industry</div>
+      <h2 class="section-title">Explore Job Categories</h2>
+    </div>
+    <div class="grid-4" style="gap:16px;">
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">💻</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">IT &amp; Technology</strong>
+        <span class="badge badge-primary">1,240 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">🏦</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Banking &amp; Finance</strong>
+        <span class="badge badge-primary">860 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">🏥</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Healthcare</strong>
+        <span class="badge badge-primary">540 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">📚</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Education</strong>
+        <span class="badge badge-primary">430 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">⚙️</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Engineering</strong>
+        <span class="badge badge-primary">390 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">📣</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Marketing</strong>
+        <span class="badge badge-primary">310 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">🍽️</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">Hospitality</strong>
+        <span class="badge badge-primary">280 Jobs</span>
+      </a>
+      <a th:href="@{/jobs}" class="card" style="padding:24px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:10px;" data-animate>
+        <span style="font-size:2rem;">🔍</span>
+        <strong style="color:var(--text-dark);font-size:0.92rem;">All Categories</strong>
+        <span class="badge badge-accent">View All →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══════════════════════════════════════════ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Success Stories</div>
+      <h2 class="section-title">What Our Community Says</h2>
+      <p class="section-subtitle">Real stories from job seekers and employers across Nepal who found success through Elevate.</p>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial-card" data-animate>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">I was unemployed for eight months before finding Elevate. Within three weeks, I had two interview calls and landed a software engineering job at a great company in Kathmandu.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RK</div>
+          <div>
+            <div class="author-name">Rajesh Karmacharya</div>
+            <div class="author-role">Software Engineer, Yomari Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-animate>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">As a woman in engineering, finding employers who didn't discriminate was tough. Elevate's equal opportunity filters helped me find a company that genuinely values diversity.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PM</div>
+          <div>
+            <div class="author-name">Priya Maharjan</div>
+            <div class="author-role">Civil Engineer, Himalayan Builders</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" data-animate>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">We hired 14 team members through Elevate last year. The quality of applicants and the ease of managing applications from the dashboard made hiring stress-free.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AS</div>
+          <div>
+            <div class="author-name">Aashish Shrestha</div>
+            <div class="author-role">HR Director, Siddhartha Capital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ═════════════════════════════════════════════ -->
+<section style="background:var(--primary); padding:64px 0; position:relative; overflow:hidden;">
+  <div style="position:absolute;inset:0; background:radial-gradient(ellipse 60% 120% at 80% 50%, rgba(200,81,27,0.2) 0%, transparent 70%);"></div>
+  <div class="container" style="position:relative;z-index:1; text-align:center;">
+    <h2 style="color:var(--white); margin-bottom:12px;">Ready to Take the Next Step?</h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:1.05rem; margin-bottom:32px; max-width:520px; margin-inline:auto;">
+      Whether you're looking for your dream job or the perfect candidate — Elevate is here for you.
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a th:href="@{/register}" class="btn btn-primary btn-lg">Create Free Account</a>
+      <a th:href="@{/jobs}" class="btn btn-outline-white btn-lg">Browse All Jobs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-mark">E</div>
+          <div class="logo-text">
+            <span class="logo-name">Elevate Workforce</span>
+            <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+          </div>
+        </div>
+        <p class="footer-desc">Nepal's most trusted employment agency, dedicated to equal opportunity hiring and transparent recruitment since 2015.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="LinkedIn">in</a>
+          <a href="#" class="social-link" title="Twitter">𝕏</a>
+          <a href="#" class="social-link" title="Instagram">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For Job Seekers</h4>
+        <div class="footer-links">
+          <a th:href="@{/jobs}">Browse Jobs</a>
+          <a th:href="@{/register}">Create Account</a>
+          <a th:href="@{/login}">Login</a>
+          <a href="#">Resume Tips</a>
+          <a href="#">Career Advice</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For Employers</h4>
+        <div class="footer-links">
+          <a th:href="@{/register(role='company')}">Post a Job</a>
+          <a th:href="@{/dashboard}">Company Dashboard</a>
+          <a href="#">Pricing Plans</a>
+          <a href="#">Verified Hiring</a>
+          <a href="#">Recruitment Help</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><span class="icon">📍</span> Kamaladi, Kathmandu-31, Bagmati Province, Nepal</div>
+          <div class="contact-item"><span class="icon">📞</span> +977-01-4XXXXXX</div>
+          <div class="contact-item"><span class="icon">📧</span> info@elevateworkforce.com.np</div>
+          <div class="contact-item"><span class="icon">🕐</span> Sun–Fri: 9:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Elevate Workforce Solutions Pvt. Ltd. All rights reserved.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a th:href="@{/about}">About Us</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script th:src="@{/js/mais.js}"></script>
+<script>
+  // Temporary handling for placeholder links/buttons.
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href="#"], button[data-coming-soon]').forEach(function (el) {
+      el.addEventListener('click', function (event) {
+        event.preventDefault();
+        alert('Coming soon');
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard — Elevate Workforce Solutions</title>
+    <meta name="description" content="Manage your job postings and review applicants from your Elevate Workforce company dashboard.">
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body class="dashboard-body">
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-logo">
+                <div class="logo-mark">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a th:href="@{/}" class="nav-link">Home</a></li>
+                <li><a th:href="@{/jobs}" class="nav-link">Browse Jobs</a></li>
+                <li><a th:href="@{/dashboard}" class="nav-link active">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <div class="user-dropdown-wrapper">
+                    <button class="user-dropdown-trigger" id="userDropdownBtn">
+                        <div class="user-avatar-sm" th:text="${#strings.toUpperCase(#strings.substring(company.name, 0, 2))}">YT</div>
+                        <span class="user-name-sm" th:text="${company.name}">Yomari Technologies</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <a th:href="@{/dashboard}" class="dropdown-item">📊 Dashboard</a>
+                        <a th:href="@{/dashboard/add-job}" class="dropdown-item">➕ Post a Job</a>
+                        <a th:href="@{/dashboard/settings}" class="dropdown-item">⚙️ Account Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a th:href="@{/logout}" class="dropdown-item dropdown-item-danger">🚪 Log Out</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div class="mobile-menu">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/jobs}" class="nav-link">Browse Jobs</a>
+        <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+        <a th:href="@{/dashboard/add-job}" class="nav-link">Post a Job</a>
+        <a th:href="@{/logout}" class="nav-link">Log Out</a>
+    </div>
+</nav>
+
+<!-- ══ DASHBOARD LAYOUT ══════════════════════════════════════ -->
+<div class="dashboard-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────────── -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-company">
+            <div class="sidebar-company-avatar" th:text="${#strings.toUpperCase(#strings.substring(company.name, 0, 2))}">YT</div>
+            <div class="sidebar-company-info">
+                <strong th:text="${company.name}">Yomari Technologies</strong>
+                <span>Verified Employer ✓</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="sidebar-nav-label">Main</p>
+            <a href="#" class="sidebar-link active" data-section="overview">
+                <span class="sidebar-icon">📊</span> Overview
+            </a>
+            <a href="#" class="sidebar-link" data-section="my-jobs">
+                <span class="sidebar-icon">📋</span> My Job Listings
+            </a>
+            <a href="#" class="sidebar-link" data-section="applications">
+                <span class="sidebar-icon">👥</span> Applications
+                <span class="sidebar-badge" th:text="${newApplicationsCount}">12</span>
+            </a>
+
+            <p class="sidebar-nav-label" style="margin-top:20px;">Actions</p>
+            <a th:href="@{/dashboard/add-job}" class="sidebar-link">
+                <span class="sidebar-icon">➕</span> Post New Job
+            </a>
+            <a href="#" class="sidebar-link" data-section="settings">
+                <span class="sidebar-icon">⚙️</span> Account Settings
+            </a>
+
+            <p class="sidebar-nav-label" style="margin-top:20px;">Account</p>
+            <a th:href="@{/logout}" class="sidebar-link sidebar-link-danger">
+                <span class="sidebar-icon">🚪</span> Log Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ── Main Content ──────────────────────────────────────── -->
+    <main class="dashboard-main">
+
+        <!-- Server-side flash messages -->
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <!-- ══ SECTION: OVERVIEW ════════════════════════════════ -->
+        <section class="dashboard-section active" data-dashboard-section="overview">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Welcome back, <span th:text="${company.name}">Yomari Technologies</span>!</h1>
+                    <p class="dashboard-subtitle">Here's a snapshot of your recruitment activity.</p>
+                </div>
+                <a th:href="@{/dashboard/add-job}" class="btn btn-primary">➕ Post a New Job</a>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="dashboard-stats-grid">
+                <div class="stat-card stat-card-primary">
+                    <div class="stat-card-icon">📋</div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value" th:text="${totalJobsPosted}">14</span>
+                        <span class="stat-card-label">Total Jobs Posted</span>
+                    </div>
+                    <div class="stat-card-trend trend-up">↑ <span th:text="${jobsThisMonth}">3</span> this month</div>
+                </div>
+                <div class="stat-card stat-card-success">
+                    <div class="stat-card-icon">✅</div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value" th:text="${activeListings}">9</span>
+                        <span class="stat-card-label">Active Listings</span>
+                    </div>
+                    <div class="stat-card-trend trend-neutral"><span th:text="${expiredListings}">5</span> expired</div>
+                </div>
+                <div class="stat-card stat-card-gold">
+                    <div class="stat-card-icon">👥</div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value" th:text="${totalApplications}">87</span>
+                        <span class="stat-card-label">Total Applications</span>
+                    </div>
+                    <div class="stat-card-trend trend-up">↑ <span th:text="${newApplicationsToday}">12</span> new today</div>
+                </div>
+                <div class="stat-card stat-card-accent">
+                    <div class="stat-card-icon">⏳</div>
+                    <div class="stat-card-info">
+                        <span class="stat-card-value" th:text="${pendingReview}">34</span>
+                        <span class="stat-card-label">Pending Review</span>
+                    </div>
+                    <div class="stat-card-trend trend-down">Needs attention</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-card" style="margin-top:32px;">
+                <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title">Recent Applications</h2>
+                    <button class="btn btn-ghost btn-sm" data-section="applications">View All →</button>
+                </div>
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Job Title</th>
+                            <th>Applied</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="app : ${recentApplications}">
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar" th:text="${app.initials}">RS</div>
+                                    <div>
+                                        <strong th:text="${app.applicantName}">Riya Shrestha</strong>
+                                        <span class="text-muted" th:text="${app.applicantEmail}">riya@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td th:text="${app.jobTitle}">Senior Software Engineer</td>
+                            <td th:text="${app.appliedAgo}">2 hours ago</td>
+                            <td>
+                                <span th:class="'badge ' + ${app.statusBadgeClass}" th:text="${app.status}">New</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-ghost"
+                                        data-action="view"
+                                        th:data-applicant-name="${app.applicantName}">View</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="dashboard-tips-grid">
+                <div class="tip-card tip-card-blue">
+                    <span class="tip-icon">💡</span>
+                    <div>
+                        <strong>Boost your listings</strong>
+                        <p>Jobs with salary ranges get 3× more applications. Add salary info to your active listings.</p>
+                    </div>
+                </div>
+                <div class="tip-card tip-card-green">
+                    <span class="tip-icon">⚡</span>
+                    <div>
+                        <strong>Respond quickly</strong>
+                        <p>Employers who respond within 48 hours are 60% more likely to hire successfully.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ SECTION: MY JOBS ══════════════════════════════════ -->
+        <section class="dashboard-section" data-dashboard-section="my-jobs" style="display:none">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">My Job Listings</h1>
+                    <p class="dashboard-subtitle">Manage, edit, or remove your posted jobs.</p>
+                </div>
+                <a th:href="@{/dashboard/add-job}" class="btn btn-primary">➕ Post New Job</a>
+            </div>
+
+            <!-- Filter row -->
+            <div class="dashboard-filter-row">
+                <input type="text" class="form-control" id="jobSearchDash"
+                       placeholder="🔍  Search jobs…" style="max-width:300px;">
+                <div class="select-wrapper" style="min-width:160px;">
+                    <select class="form-control" id="jobStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="expired">Expired</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="jobsTable">
+                        <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Job Title</th>
+                            <th>Category</th>
+                            <th>Applications</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="job, stat : ${jobs}" th:data-job-row="${job.id}">
+                            <td th:text="${stat.count}">1</td>
+                            <td>
+                                <strong th:text="${job.title}">Senior Software Engineer</strong><br>
+                                <span class="text-muted small" th:text="${job.location + ' · ' + job.type}">Kathmandu · Full-time</span>
+                            </td>
+                            <td th:text="${job.category}">IT / Technology</td>
+                            <td><span class="apps-count" th:text="${job.applicationCount}">23</span></td>
+                            <td th:text="${#temporals.format(job.deadline, 'MMM dd, yyyy')}">Apr 30, 2025</td>
+                            <td>
+                                <span th:class="'badge ' + ${job.statusBadgeClass}" th:text="${job.status}">Active</span>
+                            </td>
+                            <td class="actions-cell">
+                                <a th:href="@{/dashboard/edit-job/{id}(id=${job.id})}"
+                                   class="btn btn-sm btn-outline" title="Edit">✏️ Edit</a>
+                                <button class="btn btn-sm btn-ghost"
+                                        data-action="view-apps"
+                                        th:data-job-id="${job.id}"
+                                        th:data-job-title="${job.title}"
+                                        title="View applicants">👥 Applicants</button>
+                                <button class="btn btn-sm btn-danger"
+                                        data-delete-job
+                                        th:data-job-id="${job.id}"
+                                        th:data-job-title="${job.title}"
+                                        title="Delete">🗑</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span class="text-muted small">Showing <span th:text="${jobs.size()}">5</span> of <span th:text="${totalJobsPosted}">14</span> jobs</span>
+                    <div class="pagination" style="margin-top:0;">
+                        <button class="page-btn" th:disabled="${currentJobPage == 0}">‹ Prev</button>
+                        <button th:each="i : ${#numbers.sequence(1, totalJobPages)}"
+                                th:class="'page-btn' + (${i == currentJobPage + 1} ? ' active' : '')"
+                                th:text="${i}">1</button>
+                        <button class="page-btn" th:disabled="${currentJobPage + 1 == totalJobPages}">Next ›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ SECTION: APPLICATIONS ═════════════════════════════ -->
+        <section class="dashboard-section" data-dashboard-section="applications" style="display:none">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Applications</h1>
+                    <p class="dashboard-subtitle" id="applicationsSubtitle">Reviewing all applicants across your job listings.</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <div class="select-wrapper" style="min-width:200px;">
+                        <select class="form-control" id="appJobFilter">
+                            <option value="">All Jobs</option>
+                            <option th:each="job : ${jobs}"
+                                    th:value="${job.id}"
+                                    th:text="${job.title}">Senior Software Engineer</option>
+                        </select>
+                    </div>
+                    <div class="select-wrapper" style="min-width:160px;">
+                        <select class="form-control" id="appStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="new">New</option>
+                            <option value="review">Under Review</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="applicantsTable">
+                        <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Phone</th>
+                            <th>Applied For</th>
+                            <th>Applied On</th>
+                            <th>Resume</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="app : ${applications}" data-applicant-row>
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar" th:text="${app.initials}">RS</div>
+                                    <div>
+                                        <strong th:text="${app.applicantName}">Riya Shrestha</strong><br>
+                                        <span class="text-muted small" th:text="${app.applicantEmail}">riya@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td th:text="${app.phone}">+977-9801234567</td>
+                            <td th:text="${app.jobTitle}">Senior Software Engineer</td>
+                            <td th:text="${#temporals.format(app.appliedOn, 'MMM dd, yyyy')}">Mar 18, 2025</td>
+                            <td>
+                                <a th:href="@{/dashboard/resume/{id}(id=${app.id})}"
+                                   class="btn btn-sm btn-ghost">📄 View CV</a>
+                            </td>
+                            <td>
+                                <span th:class="'badge ' + ${app.statusBadgeClass}" th:text="${app.status}">New</span>
+                            </td>
+                            <td class="actions-cell">
+                                <button th:if="${app.status != 'Accepted'}"
+                                        class="btn btn-sm btn-success"
+                                        data-action="accept"
+                                        th:data-applicant-id="${app.id}"
+                                        th:data-applicant-name="${app.applicantName}">✓ Accept</button>
+                                <button class="btn btn-sm btn-ghost"
+                                        data-action="view"
+                                        th:data-applicant-name="${app.applicantName}">View</button>
+                                <button th:if="${app.status != 'Rejected'}"
+                                        class="btn btn-sm btn-danger"
+                                        data-action="reject"
+                                        th:data-applicant-id="${app.id}"
+                                        th:data-applicant-name="${app.applicantName}">✕ Reject</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+          <span class="text-muted small">
+            Showing <span th:text="${applications.size()}">6</span> of
+            <span th:text="${totalApplications}">87</span> applicants
+          </span>
+                    <div class="pagination" style="margin-top:0;">
+                        <button class="page-btn" th:disabled="${currentAppPage == 0}">‹ Prev</button>
+                        <button th:each="i : ${#numbers.sequence(1, totalAppPages)}"
+                                th:class="'page-btn' + (${i == currentAppPage + 1} ? ' active' : '')"
+                                th:text="${i}">1</button>
+                        <button class="page-btn" th:disabled="${currentAppPage + 1 == totalAppPages}">Next ›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══ SECTION: SETTINGS ════════════════════════════════ -->
+        <section class="dashboard-section" data-dashboard-section="settings" style="display:none">
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Account Settings</h1>
+                    <p class="dashboard-subtitle">Manage your company profile and preferences.</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <form class="auth-form" id="settingsForm"
+                      th:action="@{/dashboard/settings}"
+                      th:object="${companySettings}"
+                      method="post"
+                      style="max-width:600px;">
+
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf}"/>
+
+                    <div class="form-group">
+                        <label class="form-label">Company Name</label>
+                        <input type="text" class="form-control" th:field="*{name}">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Contact Person</label>
+                            <input type="text" class="form-control" th:field="*{contactName}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" th:field="*{phone}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Official Email</label>
+                        <input type="email" class="form-control" th:field="*{email}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Industry</label>
+                        <div class="select-wrapper">
+                            <select class="form-control" th:field="*{industry}">
+                                <option value="Technology &amp; IT">Technology &amp; IT</option>
+                                <option value="Banking &amp; Finance">Banking &amp; Finance</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Construction &amp; Engineering">Construction &amp; Engineering</option>
+                                <option value="Hospitality &amp; Tourism">Hospitality &amp; Tourism</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="NGO / INGO">NGO / INGO</option>
+                                <option value="Government / Public Sector">Government / Public Sector</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Company Description</label>
+                        <textarea class="form-control" rows="4"
+                                  th:field="*{description}"
+                                  placeholder="Brief description of your company…"></textarea>
+                    </div>
+                    <div style="display:flex;gap:12px;">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-ghost">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ══ DELETE CONFIRMATION MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+        <div class="modal-header modal-header-danger">
+            <h3 class="modal-title" id="deleteModalTitle">⚠️ Delete Job Listing</h3>
+            <button class="modal-close" data-modal-close="delete-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to permanently delete <strong id="delete-job-name"></strong>?</p>
+            <p class="text-muted small" style="margin-top:8px;">This action cannot be undone. All associated applications will also be removed.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" data-modal-close="delete-modal">Cancel</button>
+            <button class="btn btn-danger" id="confirm-delete-btn">🗑 Yes, Delete It</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ APPLICANT VIEW MODAL ══════════════════════════════════ -->
+<div class="modal-overlay" id="applicant-modal" role="dialog" aria-modal="true" aria-labelledby="applicantModalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="applicantModalTitle">Applicant Details</h3>
+            <button class="modal-close" data-modal-close="applicant-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="applicantModalBody">
+            <div class="applicant-detail-grid">
+                <div class="applicant-detail-avatar" id="modalAvatar"></div>
+                <div>
+                    <h3 id="modalApplicantName"></h3>
+                    <p class="text-muted" id="modalApplicantEmail"></p>
+                </div>
+            </div>
+            <div class="detail-list" style="margin-top:20px;">
+                <div class="detail-row"><span class="detail-label">Phone:</span><span id="modalPhone"></span></div>
+                <div class="detail-row"><span class="detail-label">Applied For:</span><span id="modalJobTitle"></span></div>
+                <div class="detail-row"><span class="detail-label">Applied On:</span><span id="modalAppliedOn"></span></div>
+                <div class="detail-row"><span class="detail-label">Current Status:</span><span id="modalStatus"></span></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" data-modal-close="applicant-modal">Close</button>
+            <a href="#" class="btn btn-outline">📄 Download CV</a>
+            <button class="btn btn-success" id="modalAcceptBtn">✓ Accept</button>
+            <button class="btn btn-danger" id="modalRejectBtn">✕ Reject</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ TOAST ══════════════════════════════════════════════════ -->
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script th:src="@{/js/mais.js}"></script>
+<script>
+    // User dropdown toggle
+    const dropBtn  = document.getElementById('userDropdownBtn');
+    const dropMenu = document.getElementById('userDropdownMenu');
+    if (dropBtn && dropMenu) {
+        dropBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', () => dropMenu.classList.remove('open'));
+    }
+
+    // Sidebar "view-apps" button → switch to applications section and filter
+    document.querySelectorAll('[data-action="view-apps"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const jobId    = btn.dataset.jobId;
+            const jobTitle = btn.dataset.jobTitle;
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.querySelector('[data-section="applications"]').classList.add('active');
+            document.querySelectorAll('.dashboard-section').forEach(s => s.style.display = 'none');
+            document.querySelector('[data-dashboard-section="applications"]').style.display = 'block';
+            const filter = document.getElementById('appJobFilter');
+            if (filter) filter.value = jobId;
+            document.getElementById('applicationsSubtitle').textContent = `Showing applicants for: ${jobTitle}`;
+        });
+    });
+
+    // Accept / Reject — POST to Spring controller
+    document.querySelectorAll('[data-action="accept"], [data-action="reject"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name      = btn.dataset.applicantName;
+            const appId     = btn.dataset.applicantId;
+            const action    = btn.dataset.action;
+            const row       = btn.closest('tr');
+            const badge     = row?.querySelector('.badge');
+            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+            const csrfHeader= document.querySelector('meta[name="_csrf_header"]')?.content;
+
+            fetch(`/dashboard/applications/${appId}/${action}`, {
+                method: 'POST',
+                headers: { [csrfHeader || 'X-CSRF-TOKEN']: csrfToken || '' }
+            }).then(res => {
+                if (res.ok) {
+                    if (action === 'accept') {
+                        if (badge) { badge.className = 'badge badge-success'; badge.textContent = 'Accepted'; }
+                        showToast(`${name} has been accepted.`, 'success');
+                    } else {
+                        if (badge) { badge.className = 'badge badge-danger'; badge.textContent = 'Rejected'; }
+                        showToast(`${name} has been rejected.`, 'error');
+                    }
+                }
+            });
+        });
+    });
+
+    // View applicant → open modal
+    document.querySelectorAll('[data-action="view"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name = btn.dataset.applicantName;
+            if (name) {
+                document.getElementById('modalApplicantName').textContent = name;
+                document.getElementById('modalAvatar').textContent = name.split(' ').map(w => w[0]).join('').slice(0, 2);
+                document.getElementById('applicantModalTitle').textContent = `Applicant — ${name}`;
+            }
+            openModal('applicant-modal');
+        });
+    });
+
+    // Delete job → open confirm modal
+    document.querySelectorAll('[data-delete-job]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const title = btn.dataset.jobTitle || 'this job';
+            const jobId = btn.dataset.jobId;
+            document.getElementById('delete-job-name').textContent = `"${title}"`;
+            document.getElementById('confirm-delete-btn').dataset.jobId = jobId;
+            document.getElementById('confirm-delete-btn').dataset.targetRow = btn.closest('tr')?.dataset.jobRow || '';
+            openModal('delete-modal');
+        });
+    });
+
+    // Confirm delete → POST to Spring controller, then remove row
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        const jobId     = document.getElementById('confirm-delete-btn').dataset.jobId;
+        const rowId     = document.getElementById('confirm-delete-btn').dataset.targetRow;
+        const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+        const csrfHeader= document.querySelector('meta[name="_csrf_header"]')?.content;
+
+        fetch(`/dashboard/jobs/${jobId}/delete`, {
+            method: 'POST',
+            headers: { [csrfHeader || 'X-CSRF-TOKEN']: csrfToken || '' }
+        }).then(res => {
+            closeModal('delete-modal');
+            if (res.ok) {
+                const row = document.querySelector(`[data-job-row="${rowId}"]`);
+                if (row) {
+                    row.style.transition = 'opacity 0.3s';
+                    row.style.opacity    = '0';
+                    setTimeout(() => row.remove(), 320);
+                }
+                showToast('Job listing deleted successfully.', 'success');
+            }
+        });
+    });
+</script>
+</body>
+</html>

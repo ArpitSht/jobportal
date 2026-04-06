@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${job.title + ' — Elevate Workforce Solutions'}">Senior Software Engineer — Elevate Workforce Solutions</title>
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-logo">
+                <div class="logo-mark">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a th:href="@{/}" class="nav-link">Home</a></li>
+                <li><a th:href="@{/about}" class="nav-link">About Us</a></li>
+                <li><a th:href="@{/jobs}" class="nav-link active">Find Jobs</a></li>
+                <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+            </div>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <div class="mobile-menu">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/about}" class="nav-link">About Us</a>
+        <a th:href="@{/jobs}" class="nav-link">Find Jobs</a>
+        <div class="nav-actions">
+            <button id="theme-toggle-mobile" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                <span id="theme-icon-mobile">🌙</span>
+            </button>
+            <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+            <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ PAGE BANNER ══════════════════════════════════════════ -->
+<div class="page-banner">
+    <div class="container">
+        <div class="breadcrumb">
+            <a th:href="@{/}">Home</a><span class="breadcrumb-sep">›</span>
+            <a th:href="@{/jobs}">Jobs</a><span class="breadcrumb-sep">›</span>
+            <span th:text="${job.title}">Senior Software Engineer</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══ JOB DETAIL ════════════════════════════════════════════ -->
+<section class="section-sm">
+    <div class="container">
+        <div class="job-detail-layout">
+
+            <!-- ── Main Content ─────────────────────────────────── -->
+            <div class="job-detail-main">
+
+                <!-- Banner -->
+                <div class="job-detail-banner">
+                    <div class="company-logo-lg" th:text="${job.companyInitials}">NB</div>
+                    <div class="job-detail-title-group">
+                        <h1 th:text="${job.title}">Senior Software Engineer</h1>
+                        <div class="company">
+                            <span th:text="${job.companyName}">Nepal Bank Limited</span>
+                            &nbsp;•&nbsp;
+                            <span th:text="${job.location}">Kathmandu, Nepal</span>
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                            <span th:if="${job.featured}" class="badge badge-gold">⭐ Featured</span>
+                            <span th:class="'badge ' + ${job.statusBadgeClass}" th:text="${job.status}">Active</span>
+                            <span class="badge" style="background:rgba(255,255,255,0.15);color:var(--white);"
+                                  th:text="${job.type}">Full-Time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meta row -->
+                <div class="job-detail-meta">
+                    <div class="meta-pill">
+                        <span class="icon">📍</span>
+                        <span th:text="${job.fullLocation}">Kathmandu, Bagmati Province</span>
+                    </div>
+                    <div class="meta-pill">
+                        <span class="icon">💼</span>
+                        <span th:text="${job.experience}">5+ Years Experience</span>
+                    </div>
+                    <div class="meta-pill">
+                        <span class="icon">🏢</span>
+                        <span th:text="${job.category}">IT &amp; Technology</span>
+                    </div>
+                    <div class="meta-pill">
+                        <span class="icon">📅</span>
+                        Deadline:
+                        <span th:text="${#temporals.format(job.deadline, 'MMMM dd, yyyy')}">January 15, 2025</span>
+                    </div>
+                    <div class="meta-pill">
+                        <span class="icon">👥</span>
+                        <span th:text="${job.openings + ' Openings'}">3 Openings</span>
+                    </div>
+                    <div class="meta-pill">
+                        <span class="icon">🎓</span>
+                        <span th:text="${job.education}">Bachelor's Degree Required</span>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="job-detail-body">
+
+                    <h2>Job Overview</h2>
+                    <div th:utext="${job.overview}">
+                        <p>Job overview goes here.</p>
+                    </div>
+
+                    <h2>Key Responsibilities</h2>
+                    <ul>
+                        <li th:each="resp : ${job.responsibilities}" th:text="${resp}">Responsibility item</li>
+                    </ul>
+
+                    <h2>Requirements</h2>
+                    <ul>
+                        <li th:each="req : ${job.requirements}" th:text="${req}">Requirement item</li>
+                    </ul>
+
+                    <h2>What We Offer</h2>
+                    <ul>
+                        <li th:each="offer : ${job.benefits}" th:text="${offer}">Benefit item</li>
+                    </ul>
+
+                    <h2>About <span th:text="${job.companyName}">Nepal Bank Limited</span></h2>
+                    <div th:utext="${job.companyDescription}">
+                        <p>Company description goes here.</p>
+                    </div>
+
+                    <p>
+                        We are an <strong>Equal Opportunity Employer</strong>.
+                        Applications are encouraged from women, Janajati, Dalit,
+                        persons with disabilities, and other underrepresented groups.
+                    </p>
+
+                    <h2>How to Apply</h2>
+                    <p>
+                        Submit your application through the Elevate Workforce platform by clicking the
+                        <strong>"Apply Now"</strong> button. You will need to upload your CV
+                        (PDF format, maximum 5MB) and a brief cover letter (250–400 words)
+                        explaining why you're the ideal candidate for this role.
+                    </p>
+                    <p style="color:var(--accent);font-size:0.88rem;">
+                        ⚠️ Application Deadline:
+                        <span th:text="${#temporals.format(job.deadline, 'MMMM dd, yyyy')}">January 15, 2025</span>.
+                        Late applications will not be considered.
+                    </p>
+
+                </div>
+            </div><!-- /.job-detail-main -->
+
+            <!-- ── Sidebar ───────────────────────────────────────── -->
+            <aside class="job-detail-sidebar">
+
+                <!-- Apply Card -->
+                <div class="apply-card">
+                    <div class="salary-big" th:text="${job.salaryShort}">NPR 80K – 1.2L</div>
+                    <div class="salary-note">Per Month (Negotiable)</div>
+
+                    <!-- Show Apply button if logged in, otherwise redirect to login -->
+                    <a th:if="${isLoggedIn}"
+                       th:href="@{/jobs/{id}/apply(id=${job.id})}"
+                       class="btn btn-primary btn-lg">Apply Now</a>
+                    <a th:unless="${isLoggedIn}"
+                       th:href="@{/login(redirect='/jobs/' + ${job.id} + '/apply')}"
+                       class="btn btn-primary btn-lg">Apply Now</a>
+
+                    <!-- Save Job — POST to Spring -->
+                    <form th:action="@{/jobs/{id}/save(id=${job.id})}" method="post" style="width:100%;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf}"/>
+                        <button type="submit" class="btn btn-outline"
+                                style="width:100%;justify-content:center;margin-bottom:10px;">
+                            <span th:text="${job.savedByCurrentUser} ? '🔖 Saved' : '💾 Save Job'">💾 Save Job</span>
+                        </button>
+                    </form>
+
+                    <div class="deadline-info">
+                        ⏰ Deadline:
+                        <strong th:text="${#temporals.format(job.deadline, 'MMMM dd, yyyy')}">January 15, 2025</strong>
+                    </div>
+                </div>
+
+                <!-- Job Info Card -->
+                <div class="info-card">
+                    <h4>📋 Job Details</h4>
+                    <dl class="info-list">
+                        <div class="info-row">
+                            <dt>Job Type</dt>
+                            <dd><span class="badge badge-success" th:text="${job.type}">Full-Time</span></dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Category</dt>
+                            <dd th:text="${job.category}">IT &amp; Technology</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Location</dt>
+                            <dd th:text="${job.location}">Kathmandu</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Experience</dt>
+                            <dd th:text="${job.experience}">5+ Years</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Education</dt>
+                            <dd th:text="${job.education}">Bachelor's Degree</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Openings</dt>
+                            <dd th:text="${job.openings + ' Positions'}">3 Positions</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Posted On</dt>
+                            <dd th:text="${#temporals.format(job.postedOn, 'MMM dd, yyyy')}">Dec 20, 2024</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Deadline</dt>
+                            <dd style="color:var(--accent);"
+                                th:text="${#temporals.format(job.deadline, 'MMM dd, yyyy')}">Jan 15, 2025</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Company Card -->
+                <div class="info-card">
+                    <h4>🏢 About the Company</h4>
+                    <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+                        <div class="company-logo" style="width:52px;height:52px;font-size:1.1rem;"
+                             th:text="${job.companyInitials}">NB</div>
+                        <div>
+                            <strong style="display:block;font-size:0.92rem;" th:text="${job.companyName}">Nepal Bank Limited</strong>
+                            <span style="font-size:0.78rem;color:var(--text-muted);" th:text="${job.companyIndustry}">Financial Services</span>
+                        </div>
+                    </div>
+                    <dl class="info-list">
+                        <div class="info-row">
+                            <dt>Founded</dt>
+                            <dd th:text="${job.companyFounded}">1937</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Employees</dt>
+                            <dd th:text="${job.companySize}">3,000+</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Industry</dt>
+                            <dd th:text="${job.companyIndustry}">Banking</dd>
+                        </div>
+                        <div class="info-row">
+                            <dt>Website</dt>
+                            <dd>
+                                <a th:href="${job.companyWebsite}"
+                                   th:text="${job.companyWebsite}"
+                                   style="color:var(--accent);">nbl.com.np</a>
+                            </dd>
+                        </div>
+                    </dl>
+                    <div style="margin-top:14px; padding:10px; background:var(--bg-light); border-radius:var(--radius-sm);">
+            <span th:if="${job.companyVerified}"
+                  style="font-size:0.78rem;font-weight:600;color:var(--success);">✓ Verified Employer</span>
+                    </div>
+                </div>
+
+                <!-- Share Card -->
+                <div class="info-card">
+                    <h4>📤 Share This Job</h4>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <a th:href="'https://www.facebook.com/sharer/sharer.php?u=' + ${currentUrl}"
+                           class="btn btn-outline btn-sm" target="_blank">Facebook</a>
+                        <a th:href="'https://www.linkedin.com/sharing/share-offsite/?url=' + ${currentUrl}"
+                           class="btn btn-outline btn-sm" target="_blank">LinkedIn</a>
+                        <a th:href="'https://wa.me/?text=' + ${job.title} + ' - ' + ${currentUrl}"
+                           class="btn btn-outline btn-sm" target="_blank">WhatsApp</a>
+                        <button type="button" class="btn btn-outline btn-sm"
+                                th:data-copy-url="${currentUrl}"
+                                onclick="navigator.clipboard.writeText(this.dataset.copyUrl);
+                             this.textContent='✅ Copied!';">
+                            📋 Copy Link
+                        </button>
+                    </div>
+                </div>
+
+            </aside>
+        </div><!-- /.job-detail-layout -->
+
+        <!-- ── Similar Jobs ─────────────────────────────────────── -->
+        <div style="margin-top:40px;">
+            <h3 style="margin-bottom:20px;">Similar Jobs You Might Like</h3>
+            <div class="grid-3" style="gap:16px;">
+                <div th:each="similar : ${similarJobs}" class="job-card">
+                    <div class="job-card-header">
+                        <div class="company-logo" th:text="${similar.companyInitials}">YT</div>
+                        <div class="job-meta-top">
+                            <h3>
+                                <a th:href="@{/jobs/{id}(id=${similar.id})}" th:text="${similar.title}">Full-Stack Developer</a>
+                            </h3>
+                            <div class="company-name" th:text="${similar.companyName}">Yomari Technologies</div>
+                        </div>
+                    </div>
+                    <div class="job-tags">
+                        <span class="badge job-type-tag" th:text="${similar.type}">Full-Time</span>
+                    </div>
+                    <div class="job-meta-row">
+                        <span class="job-meta-item">📍 <span th:text="${similar.location}">Kathmandu</span></span>
+                    </div>
+                    <div class="job-card-footer">
+                        <div class="salary">
+                            <span th:text="${similar.salaryShort}">NPR 70K – 1L</span>
+                            <span>/mo</span>
+                        </div>
+                        <a th:href="@{/jobs/{id}/apply(id=${similar.id})}" class="btn btn-primary btn-sm">Apply</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-mark">E</div>
+                    <div class="logo-text">
+                        <span class="logo-name">Elevate Workforce</span>
+                        <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Nepal's most trusted employment agency.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">𝕏</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Job Seekers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/jobs}">Browse Jobs</a>
+                    <a th:href="@{/register}">Create Account</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Employers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/register(role='company')}">Post a Job</a>
+                    <a th:href="@{/dashboard}">Dashboard</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="footer-contact">
+                    <div class="contact-item"><span class="icon">📍</span> Kamaladi, Kathmandu-31</div>
+                    <div class="contact-item"><span class="icon">📧</span> info@elevateworkforce.com.np</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Elevate Workforce Solutions Pvt. Ltd.</span>
+        </div>
+    </div>
+</footer>
+<script th:src="@{/js/mais.js}"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Elevate Workforce Solutions</title>
+    <link rel="stylesheet" th:href="@{/styles/style.css}">
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-inner">
+            <a th:href="@{/}" class="nav-logo">
+                <div class="logo-mark">E</div>
+                <div class="logo-text">
+                    <span class="logo-name">Elevate Workforce</span>
+                    <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a th:href="@{/}" class="nav-link">Home</a></li>
+                <li><a th:href="@{/about}" class="nav-link active">About Us</a></li>
+                <li><a th:href="@{/jobs}" class="nav-link">Find Jobs</a></li>
+                <li><a th:href="@{/dashboard}" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+            </div>
+            <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <div class="mobile-menu">
+        <a th:href="@{/}" class="nav-link">Home</a>
+        <a th:href="@{/about}" class="nav-link">About Us</a>
+        <a th:href="@{/jobs}" class="nav-link">Find Jobs</a>
+        <a th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+        <div class="nav-actions">
+            <button id="theme-toggle-mobile" class="btn btn-ghost btn-sm" aria-label="Toggle theme">
+                <span id="theme-icon-mobile">🌙</span>
+            </button>
+            <a th:href="@{/login}" class="btn btn-outline btn-sm">Log In</a>
+            <a th:href="@{/register}" class="btn btn-primary btn-sm">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ══ PAGE BANNER ══════════════════════════════════════════ -->
+<div class="page-banner">
+    <div class="container">
+        <h1 class="page-banner-title">About Elevate Workforce Solutions</h1>
+        <div class="breadcrumb">
+            <a th:href="@{/}">Home</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>About Us</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══ COMPANY OVERVIEW ══════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="about-intro-layout">
+            <!-- Image Stack -->
+            <div class="about-image-stack">
+                <div class="about-img-main">🏢</div>
+                <div class="about-img-accent">🤝</div>
+                <div class="about-badge-float">
+                    <span class="num">10+</span>
+                    <span class="lbl">Years of Excellence</span>
+                </div>
+            </div>
+            <!-- Content -->
+            <div>
+                <div class="section-label">Our Story</div>
+                <h2 class="section-title">Who We Are</h2>
+                <p style="color:var(--text-muted);line-height:1.8;margin-bottom:16px;">
+                    Founded in 2015 in the heart of Kathmandu, <strong>Elevate Workforce Solutions Pvt. Ltd.</strong> was born from a simple but powerful conviction: every Nepali professional deserves equal access to dignified employment, regardless of their caste, gender, ethnicity, or geographic location.
+                </p>
+                <p style="color:var(--text-muted);line-height:1.8;margin-bottom:16px;">
+                    What started as a small recruitment consultancy has grown into Nepal's most comprehensive digital employment platform — connecting over 48,000 professionals with top organisations across all 7 provinces. We bridge the talent gap between rural and urban Nepal, and between local and international opportunity.
+                </p>
+                <p style="color:var(--text-muted);line-height:1.8;margin-bottom:28px;">
+                    Our platform is designed with Nepal's unique context in mind: optimised for low-bandwidth environments, supporting Nepali language job postings, and featuring strict anti-discrimination policies that are actively enforced by our compliance team.
+                </p>
+                <div class="flex-gap flex-wrap">
+                    <div style="text-align:center; padding:16px 24px; border:1px solid var(--border); border-radius:var(--radius-md);">
+                        <strong style="font-family:var(--font-heading);font-size:1.8rem;color:var(--primary); display:block;">2015</strong>
+                        <span style="font-size:0.8rem;color:var(--text-muted);">Founded</span>
+                    </div>
+                    <div style="text-align:center; padding:16px 24px; border:1px solid var(--border); border-radius:var(--radius-md);">
+                        <strong style="font-family:var(--font-heading);font-size:1.8rem;color:var(--primary); display:block;">77</strong>
+                        <span style="font-size:0.8rem;color:var(--text-muted);">Districts Covered</span>
+                    </div>
+                    <div style="text-align:center; padding:16px 24px; border:1px solid var(--border); border-radius:var(--radius-md);">
+                        <strong style="font-family:var(--font-heading);font-size:1.8rem;color:var(--primary); display:block;">48K+</strong>
+                        <span style="font-size:0.8rem;color:var(--text-muted);">Placements</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ MISSION VISION VALUES ══════════════════════════════════ -->
+<section class="section" style="background:var(--bg-light);">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label">Our Foundation</div>
+            <h2 class="section-title">Mission, Vision &amp; Values</h2>
+        </div>
+        <div class="mvv-grid">
+            <div class="mvv-card mission" data-animate>
+                <div style="font-size:1.8rem;margin-bottom:12px;">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To democratise employment in Nepal by creating a transparent, accessible, and discrimination-free platform that empowers every job seeker to find dignified work and every employer to hire with integrity.</p>
+            </div>
+            <div class="mvv-card vision" data-animate>
+                <div style="font-size:1.8rem;margin-bottom:12px;">🔭</div>
+                <h3>Our Vision</h3>
+                <p>A Nepal where every professional, from the mountains to the Terai, has equal access to quality employment opportunities, and where employers compete to offer better wages, benefits, and working conditions.</p>
+            </div>
+            <div class="mvv-card values" data-animate>
+                <div style="font-size:1.8rem;margin-bottom:12px;">💎</div>
+                <h3>Our Values</h3>
+                <p>Equality • Transparency • Dignity • Accessibility • Community • Innovation. These six values are not just words — they are embedded into every feature, policy, and decision we make.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ═════════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label">Why Elevate?</div>
+            <h2 class="section-title">What Sets Us Apart</h2>
+            <p class="section-subtitle">We're more than a job board — we're a movement for fair and inclusive employment in Nepal.</p>
+        </div>
+        <div class="grid-2" style="gap:24px;">
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(22,43,77,0.08);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">⚖️</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Anti-Discrimination Policy</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">All job listings are reviewed by our compliance team. Any posting that contains discriminatory language based on caste, gender, religion, or disability is rejected immediately.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(200,81,27,0.08);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🔒</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Verified Employer Badges</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Every company on our platform is verified by checking PAN registration, company registration, and Labour Department compliance before their first posting goes live.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(233,163,25,0.1);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">💰</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Mandatory Salary Disclosure</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Unlike other platforms, we require all employers to disclose salary ranges. We believe candidates have the right to know their potential earnings before applying.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(30,126,90,0.08);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🌐</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Nepali Language Support</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Our platform supports both English and Nepali language job postings, ensuring candidates from all backgrounds can access and understand opportunities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(41,128,185,0.08);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">📱</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Mobile-First for Rural Nepal</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">Our platform is optimised for low-bandwidth networks common in rural districts. Job seekers in Humla or Mustang get the same experience as those in Kathmandu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card" data-animate>
+                <div class="card-body" style="display:flex;gap:20px;align-items:flex-start;">
+                    <div style="width:52px;height:52px;background:rgba(200,81,27,0.08);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">🎓</div>
+                    <div>
+                        <h4 style="margin-bottom:8px;">Free Career Resources</h4>
+                        <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.7;">CV templates, interview guides, salary benchmarks, and career counselling sessions — all free for registered job seekers on our platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ LEADERSHIP TEAM ════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg-light);">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label">Leadership</div>
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="section-subtitle">Dedicated professionals passionate about transforming Nepal's employment landscape.</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-card" data-animate>
+                <div class="team-avatar">SK</div>
+                <h4>Arpit Shrestha</h4>
+                <div class="role">CEO &amp; Co-Founder</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;line-height:1.6;">Former HR Director at Nepal Telecom, 15+ years in workforce development</p>
+            </div>
+            <div class="team-card" data-animate>
+                <div class="team-avatar" style="background:linear-gradient(135deg,var(--accent),#E87B3F);">BR</div>
+                <h4>Swayam Shrestha</h4>
+                <div class="role">CTO &amp; Co-Founder</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;line-height:1.6;">Computer Engineer, IIT Bangalore alumnus, 12 years in tech startups</p>
+            </div>
+            <div class="team-card" data-animate>
+                <div class="team-avatar" style="background:linear-gradient(135deg,var(--success),#27ae60);">AM</div>
+                <h4>Anita Maharjan</h4>
+                <div class="role">Head of Compliance</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;line-height:1.6;">Labour law expert, 10 years at Nepal Law Commission</p>
+            </div>
+            <div class="team-card" data-animate>
+                <div class="team-avatar" style="background:linear-gradient(135deg,var(--gold),#E8A020);">DP</div>
+                <h4>Dipendra Poudel</h4>
+                <div class="role">Head of Employer Relations</div>
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;line-height:1.6;">Strategic partnerships across banking, tech, and healthcare sectors</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ MILESTONES ════════════════════════════════════════════ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header centered">
+            <div class="section-label">Journey</div>
+            <h2 class="section-title">Our Milestones</h2>
+        </div>
+        <div style="max-width:700px; margin:0 auto; position:relative; padding-left:28px; border-left:2px solid var(--border);">
+            <div style="margin-bottom:32px; position:relative;">
+                <div style="position:absolute;left:-37px;top:0;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--white);box-shadow:0 0 0 2px var(--accent);"></div>
+                <div class="badge badge-accent" style="margin-bottom:8px;">2015</div>
+                <h4>Founded in Kathmandu</h4>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Started as a recruitment consultancy with 3 employees and 20 employer clients.</p>
+            </div>
+            <div style="margin-bottom:32px; position:relative;">
+                <div style="position:absolute;left:-37px;top:0;width:16px;height:16px;border-radius:50%;background:var(--primary);border:3px solid var(--white);box-shadow:0 0 0 2px var(--primary);"></div>
+                <div class="badge badge-primary" style="margin-bottom:8px;">2017</div>
+                <h4>Digital Platform Launch</h4>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Launched our online job portal, reaching job seekers across all 7 provinces for the first time.</p>
+            </div>
+            <div style="margin-bottom:32px; position:relative;">
+                <div style="position:absolute;left:-37px;top:0;width:16px;height:16px;border-radius:50%;background:var(--success);border:3px solid var(--white);box-shadow:0 0 0 2px var(--success);"></div>
+                <div class="badge badge-success" style="margin-bottom:8px;">2019</div>
+                <h4>Anti-Discrimination Charter</h4>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Became Nepal's first job portal to enforce mandatory equal opportunity policies for all employers.</p>
+            </div>
+            <div style="margin-bottom:32px; position:relative;">
+                <div style="position:absolute;left:-37px;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--white);box-shadow:0 0 0 2px var(--gold);"></div>
+                <div class="badge badge-gold" style="margin-bottom:8px;">2022</div>
+                <h4>10,000 Employers Milestone</h4>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Reached 10,000 registered employers across all districts and began supporting Nepali language listings.</p>
+            </div>
+            <div style="position:relative;">
+                <div style="position:absolute;left:-37px;top:0;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--white);box-shadow:0 0 0 2px var(--accent);"></div>
+                <div class="badge badge-accent" style="margin-bottom:8px;">2025</div>
+                <h4>48,000+ Successful Placements</h4>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Celebrating a decade of impact — Nepal's leading employment platform with nationwide coverage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-mark">E</div>
+                    <div class="logo-text">
+                        <span class="logo-name">Elevate Workforce</span>
+                        <span class="logo-tagline">Solutions Pvt. Ltd.</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Nepal's most trusted employment agency, dedicated to equal opportunity hiring and transparent recruitment since 2015.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">𝕏</a>
+                    <a href="#" class="social-link">ig</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Job Seekers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/jobs}">Browse Jobs</a>
+                    <a th:href="@{/register}">Create Account</a>
+                    <a th:href="@{/login}">Login</a>
+                    <a href="#">Career Advice</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>For Employers</h4>
+                <div class="footer-links">
+                    <a th:href="@{/register(role='company')}">Post a Job</a>
+                    <a th:href="@{/dashboard}">Dashboard</a>
+                    <a href="#">Pricing</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <div class="footer-contact">
+                    <div class="contact-item"><span class="icon">📍</span> Kamaladi, Kathmandu-31, Nepal</div>
+                    <div class="contact-item"><span class="icon">📞</span> +977-01-4XXXXXX</div>
+                    <div class="contact-item"><span class="icon">📧</span> info@elevateworkforce.com.np</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Elevate Workforce Solutions Pvt. Ltd. All rights reserved.</span>
+            <div style="display:flex;gap:16px;">
+                <a th:href="@{/privacy}">Privacy Policy</a>
+                <a th:href="@{/terms}">Terms</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script th:src="@{/js/mais.js}"></script>
+</body>
+</html>
